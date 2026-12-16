@@ -108,6 +108,22 @@ class Sitemap_Pagination {
 	}
 
 	/**
+	 * Keep URL data out of the shortcode parser without breaking IPv6 hosts.
+	 *
+	 * @param string $url Pagination URL.
+	 * @return string
+	 */
+	private static function encode_link_brackets( $url ) {
+		$prefix = '';
+		if ( preg_match( '~^(?:https?:)?//\[([^\]]+)\]~i', $url, $match ) && filter_var( $match[1], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$prefix = $match[0];
+			$url    = substr( $url, strlen( $prefix ) );
+		}
+
+		return $prefix . str_replace( array( '[', ']' ), array( '%5B', '%5D' ), $url );
+	}
+
+	/**
 	 * Render accessible server-side pagination links for an executed query.
 	 *
 	 * @param \WP_Query           $query Executed sitemap query.
@@ -125,9 +141,10 @@ class Sitemap_Pagination {
 		$base      = add_query_arg( $query_var, '%#%', remove_query_arg( $query_var ) );
 		$base      = str_replace( rawurlencode( '%#%' ), '%#%', $base );
 		$base      = (string) apply_filters( 'simple_sitemap_pagination_base_url', $base, $args, $post_type, $query_var );
-		$links     = paginate_links(
+
+		$links = paginate_links(
 			array(
-				'base'      => $base,
+				'base'      => self::encode_link_brackets( $base ),
 				'format'    => '',
 				'current'   => min( $current, (int) $query->max_num_pages ),
 				'total'     => (int) $query->max_num_pages,
@@ -142,6 +159,20 @@ class Sitemap_Pagination {
 		if ( '' === $links ) {
 			return '';
 		}
+
+		// Core merges request arguments and runs link filters after the base is set.
+		// Read decoded hrefs: KSES can turn HTML entities back into literal brackets.
+		$tags = new \WP_HTML_Tag_Processor( $links );
+		while ( $tags->next_tag( array( 'tag_name' => 'A' ) ) ) {
+			$href = $tags->get_attribute( 'href' );
+			if ( is_string( $href ) ) {
+				$safe_href = self::encode_link_brackets( $href );
+				if ( $safe_href !== $href ) {
+					$tags->set_attribute( 'href', $safe_href );
+				}
+			}
+		}
+		$links = $tags->get_updated_html();
 
 		$post_type_object = get_post_type_object( $post_type );
 		$post_type_label  = isset( $args['_pagination_label'] ) && '' !== trim( (string) $args['_pagination_label'] )

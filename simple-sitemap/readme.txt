@@ -1,11 +1,11 @@
-=== Simple Sitemap – Responsive HTML Sitemap for WordPress ===
+=== Simple Sitemap ===
 Contributors: dgwyer, wpgoplugins
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=FBAG4ZHA4TTUC
 Tags: html sitemap, sitemap, responsive sitemap, seo sitemap, block
 Requires at least: 6.3
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 3.9.2
+Tested up to: 7.2
+Stable tag: 3.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,9 +52,6 @@ when you need more control for a larger or more structured site.
 
 Pro adds:
 
-* Optional visitor search for Content and Grouped sitemaps, using blocks or
-  shortcodes. Visitors can filter the entries currently displayed while
-  matching items retain their hierarchy or topic context.
 * Custom post types and custom taxonomies.
 * Taxonomy-term filters and automatic exclusion of child pages.
 * Advanced responsive tab controls and horizontal layouts.
@@ -73,10 +70,6 @@ Pro adds:
 
 Both editions keep the same WordPress-first workflow, so you can start with the
 free plugin and upgrade when the site requires the additional controls.
-
-[Try Pro visitor search in the live demo](https://demo.wpgoplugins.com/simple-sitemap/grouped-sitemap-block/#simple-sitemap-container-demo-grouped-search).
-When linked pagination is enabled, search filters the current result page;
-it does not search other result pages or the whole site.
 
 == Installation ==
 
@@ -109,9 +102,8 @@ Yes. The blocks provide the visual editor workflow, while the existing
 
 = What is included in Pro? =
 
-Simple Sitemap Pro adds optional visitor search, custom post types and
-taxonomies, taxonomy-term and child-page filtering, advanced responsive and
-horizontal layouts, extra sitemap
+Simple Sitemap Pro adds custom post types and taxonomies, taxonomy-term and
+child-page filtering, advanced responsive and horizontal layouts, extra sitemap
 tools, and styling controls. Basic post/page ID filtering is included in Free.
 [Compare the editions](https://wpgoplugins.com/plugins/simple-sitemap/).
 
@@ -146,6 +138,10 @@ from deactivating the plugin under Plugins.
 6. Display the tabbed layout on the front end.
 7. Simple Sitemap Pro adds compact horizontal sitemap layouts.
 == Changelog ==
+= 3.9.4 - December 15, 2026 =
+
+* [fix] Fixed a security issue affecting pagination links in Content and Grouped sitemaps.
+
 = 3.9.2 - September 30, 2026 =
 
 * [new] Added a ready-made paginated posts starter to the plugin Home screen. The starter creates a private draft for review.
